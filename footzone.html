@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venha conhecer a FootZone - Mobilidade Urbana</title>
+    <meta name="description"
+        content="Assista ao vídeo da FootZone sobre mobilidade urbana, responda à pesquisa rápida e baixe o guia em PDF.">
+    <style>
+        :root {
+            --azul: #005fcc;
+            --azul-esc: #004494;
+            --azul-claro: #f0f7ff;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --txt: #1e293b;
+            --suave: #475569;
+            --borda: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--txt);
+            line-height: 1.5;
+            padding: 12px;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        iframe:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 12px;
+            background: var(--azul);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            z-index: 9999;
+        }
+
+        .skip-link:focus {
+            top: 12px;
+        }
+
+        .a11y-bar {
+            max-width: 780px;
+            margin: 0 auto 8px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .a11y-bar button {
+            background: var(--card);
+            color: var(--azul-esc);
+            border: 1px solid var(--azul);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .a11y-bar button:hover,
+        .a11y-bar button[aria-pressed="true"] {
+            background: var(--azul);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--borda);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        nav a {
+            color: var(--azul-esc);
+            font-weight: 700;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            background: var(--azul-claro);
+            text-decoration: underline;
+        }
+
+        .hero-top {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            color: var(--azul-esc);
+            margin-bottom: 4px;
+        }
+
+        .sub {
+            color: var(--suave);
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: var(--azul-esc);
+            margin-bottom: 8px;
+        }
+
+        .video-wrap {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-top: 56.25%;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0f172a;
+            margin: 8px 0 6px;
+        }
+
+        .video-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .link-externo {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--azul-esc);
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        .box-apoio {
+            background: var(--azul-claro);
+            border-left: 4px solid var(--azul);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .form-box {
+            background: var(--azul-claro);
+            padding: 14px;
+            border-radius: 8px;
+            border-left: 4px solid var(--azul);
+            margin: 14px 0;
+        }
+
+        .form-iframe-wrapper {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            background: #fff;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--borda);
+        }
+
+        .form-iframe-wrapper iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .img-info {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--borda);
+            margin: 12px 0;
+            display: block;
+        }
+
+        .btn-pri {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 18px;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-pri:hover {
+            background: var(--azul-esc);
+        }
+
+        footer {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid var(--borda);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--suave);
+        }
+
+        footer a {
+            color: var(--azul-esc);
+            font-weight: 700;
+        }
+
+        .cookie-dlg {
+            position: fixed;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            max-width: 520px;
+            margin: 0 auto;
+            background: var(--card);
+            color: var(--txt);
+            border: 2px solid var(--azul);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+            z-index: 999;
+        }
+
+        .cookie-dlg.hidden {
+            display: none;
+        }
+
+        .cookie-btns {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .cookie-btns button {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-rej {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        body.dark {
+            --bg: #121212;
+            --card: #1e1e1e;
+            --txt: #e8eaed;
+            --suave: #b8c0cc;
+            --borda: #3c4043;
+            --azul: #4dabf5;
+            --azul-esc: #74c0fc;
+            --azul-claro: #242b38;
+        }
+
+        body.dark .btn-pri,
+        body.dark .a11y-bar button[aria-pressed="true"] {
+            color: #121212;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+    <div id="anuncio" class="sr-only" aria-live="polite"></div>
+
+    <aside class="a11y-bar" aria-label="Ferramentas de acessibilidade">
+        <button type="button" onclick="mudarFonte(-2)" aria-label="Diminuir fonte">A-</button>
+        <button type="button" onclick="resetFonte()" aria-label="Fonte padrão">Padrão</button>
+        <button type="button" onclick="mudarFonte(2)" aria-label="Aumentar fonte">A+</button>
+        <button type="button" id="btnDark" aria-pressed="false" onclick="toggleDark(this)">🌙 Modo Escuro</button>
+        <button type="button"
+            onclick="alert('No site publicado, este botão aciona o widget oficial VLibras (gov.br/vlibras).')">🤟
+            Libras</button>
+    </aside>
+
+    <div class="container">
+        <header>
+            <strong>👟 FootZone · Mobilidade Urbana</strong>
+            <nav aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#sec-video">Vídeo</a></li>
+                    <li><a href="#sec-form">Pesquisa</a></li>
+                    <li><a href="#sec-guia">Guia PDF</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="conteudo-principal" tabindex="-1">
+            <div class="hero-top">
+                <h1>Venha conhecer a FootZone</h1>
+                <p class="sub">Assista ao vídeo sobre mobilidade urbana, responda à pesquisa rápida e baixe nosso guia
+                    completo em PDF.</p>
+            </div>
+
+            <section id="sec-video" aria-labelledby="t-vid">
+                <h2 id="t-vid">Vídeo sobre Mobilidade Urbana</h2>
+                <div class="video-wrap">
+                    <iframe src="https://www.canva.com/design/DAHcm6S2_bI/bsd8yUEqTwyZ_lqL844RZg/watch?embed"
+                        title="Vídeo: Mobilidade Urbana - FootZone" referrerpolicy="strict-origin-when-cross-origin"
+                        allow="fullscreen; autoplay" allowfullscreen>
+                    </iframe>
+                </div>
+                <a class="link-externo" href="https://www.canva.com/design/DAHcm6S2_bI/bsd8yUEqTwyZ_lqL844RZg/watch"
+                    target="_blank" rel="noopener">
+                    Não carregou? Abrir vídeo direto no Canva ↗
+                </a>
+
+                <div class="box-apoio"><strong>Audiodescrição:</strong> Cenas apresentando a FootZone e soluções de
+                    mobilidade urbana sustentável, destacando deslocamentos ativos, transporte coletivo e calçadas
+                    acessíveis.</div>
+                <div class="box-apoio"><strong>Transcrição:</strong> "Venha conhecer a FootZone. Cidades sustentáveis
+                    priorizam pessoas, não apenas carros. Investir em transporte coletivo, ciclovias seguras e calçadas
+                    acessíveis melhora a saúde e reduz o tempo no trânsito."</div>
+            </section>
+
+            <section id="sec-form" class="form-box" aria-labelledby="t-form">
+                <h2 id="t-form">Gostou do vídeo?</h2>
+                <div class="form-iframe-wrapper">
+                    <iframe
+                        src="https://docs.google.com/forms/d/e/1FAIpQLSc5Mm7E5VCnGyDtGRVwjQ0roIDxBsLPXrEiuLc-HF_4GPd97A/viewform?embedded=true"
+                        title="Pesquisa sobre o vídeo da FootZone" referrerpolicy="strict-origin-when-cross-origin">
+                        Carregando...
+                    </iframe>
+                </div>
+                <a class="link-externo" style="margin-top:8px;"
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSc5Mm7E5VCnGyDtGRVwjQ0roIDxBsLPXrEiuLc-HF_4GPd97A/viewform"
+                    target="_blank" rel="noopener">
+                    Responder pesquisa em nova aba ↗
+                </a>
+            </section>
+
+            <section id="sec-guia" aria-label="Material em PDF">
+                <a href="pdf/guia-mobilidade.pdf" class="btn-pri" target="_blank" rel="noopener">
+                    <span aria-hidden="true">📄</span> Abrir Guia de Mobilidade (PDF)
+                    <span class="sr-only"> (abre em nova aba)</span>
+                </a>
+            </section>
+
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20600%20220'%3E%3Crect%20width%3D'600'%20height%3D'220'%20rx%3D'14'%20fill%3D'%23e0f2fe'%2F%3E%3Ctext%20x%3D'300'%20y%3D'34'%20text-anchor%3D'middle'%20font-family%3D'Segoe%20UI%2Csans-serif'%20font-size%3D'18'%20font-weight%3D'bold'%20fill%3D'%230c4a6e'%3EDeslocamentos%20Urbanos%20Sustentaveis%20(Exemplo)%3C%2Ftext%3E%3Crect%20x%3D'60'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230284c7'%2F%3E%3Ctext%20x%3D'130'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%B2%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3ECiclovias%3A%2042%25%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23e0f2fe'%3EZero%20emissao%3C%2Ftext%3E%3Crect%20x%3D'230'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%230f766e'%2F%3E%3Ctext%20x%3D'300'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%8C%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3EColetivo%3A%2038%25%3C%2Ftext%3E%3Ctext%20x%3D'300'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23ccfbf1'%3EMenos%20congestionamento%3C%2Ftext%3E%3Crect%20x%3D'400'%20y%3D'65'%20width%3D'140'%20height%3D'110'%20rx%3D'10'%20fill%3D'%23047857'%2F%3E%3Ctext%20x%3D'470'%20y%3D'110'%20text-anchor%3D'middle'%20font-size%3D'32'%3E%F0%9F%9A%B6%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'140'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'14'%20font-weight%3D'bold'%20fill%3D'%23fff'%3EA%20pe%3A%2020%25%3C%2Ftext%3E%3Ctext%20x%3D'470'%20y%3D'160'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-size%3D'11'%20fill%3D'%23d1fae5'%3ECalcadas%20acessiveis%3C%2Ftext%3E%3C%2Fsvg%3E"
+                class="img-info"
+                alt="Infográfico de deslocamentos urbanos sustentáveis: 42% ciclovias com zero emissão, 38% transporte coletivo reduzindo congestionamento e 20% deslocamento a pé em calçadas acessíveis.">
+        </main>
+
+        <footer>
+            <p>
+                &copy; 2026 FootZone · Projeto Mobilidade Urbana &middot;
+                <a href="politica-de-privacidade.html">Política de Privacidade</a> &middot;
+                <a href="#privacidade"
+                    onclick="document.getElementById('cookieIdeal').classList.remove('hidden');return false;">Preferências
+                    de Cookies (LGPD)</a>
+            </p>
+        </footer>
+    </div>
+
+    <div id="cookieIdeal" class="cookie-dlg" role="dialog" aria-labelledby="cTit" aria-describedby="cDesc">
+        <p id="cTit"><strong>Respeitamos sua privacidade.</strong></p>
+        <p id="cDesc" style="font-size:0.86rem;margin-top:4px;">Utilizamos cookies apenas para melhorar sua experiência.
+            Nenhum dado sensível é coletado.</p>
+        <div class="cookie-btns">
+            <button type="button" class="btn-rej" onclick="salvarLgpd('rejected')">Rejeitar</button>
+            <button type="button" class="btn-pri" style="padding:8px;" onclick="salvarLgpd('accepted')">Aceitar</button>
+        </div>
+    </div>
+
+    <script>
+        function anunciar(msg) { document.getElementById("anuncio").textContent = msg; }
+        function mudarFonte(d) {
+            var atual = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+            var novo = Math.max(12, Math.min(24, atual + d));
+            document.documentElement.style.fontSize = novo + "px";
+            anunciar("Fonte ajustada para " + novo + " pixels.");
+        }
+        function resetFonte() { document.documentElement.style.fontSize = "16px"; anunciar("Fonte padrão restaurada."); }
+        function toggleDark(btn) {
+            var on = document.body.classList.toggle("dark");
+            btn.setAttribute("aria-pressed", String(on));
+            anunciar(on ? "Modo escuro ativado." : "Modo escuro desativado.");
+        }
+        function salvarLgpd(escolha) {
+            localStorage.setItem("mob_ideal_lgpd", escolha);
+            document.getElementById("cookieIdeal").classList.add("hidden");
+            anunciar("Preferência de privacidade salva.");
+        }
+    </script>
+</body>
+
+</html>
